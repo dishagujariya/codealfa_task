@@ -1,215 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Disha Gujariya | Portfolio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Top Navigation Bar -->
-    <header>
-        <nav class="navbar">
-            <a href="#home" class="logo">Disha <span>Gujariya</span></a>
-            <div class="menu-toggle" id="mobile-menu">
-                <i class="fas fa-bars"></i>
-            </div>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#internships">Internships</a></li>
-                <li><a href="#contact">Contact Me</a></li>
-            </ul>
-        </nav>
-    </header>
+  <div class="calculator">
+    <input type="text" id="display" readonly placeholder="0">
+    <div class="buttons">
+      <button class="btn operator" onclick="clearDisplay()">C</button>
+      <button class="btn operator" onclick="deleteLast()">DEL</button>
+      <button class="btn operator" onclick="appendValue('/')">/</button>
+      <button class="btn operator" onclick="appendValue('*')">*</button>
 
-    <!-- Home Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h3>Hello, I am</h3>
-            <h1>Disha Gujariya</h1>
-            <p>Web Developer | Python Programmer | MCA Student</p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn btn-primary">View My Projects</a>
-                <a href="#contact" class="btn btn-outline">Contact Me</a>
-            </div>
-        </div>
-    </section>
+      <button class="btn" onclick="appendValue('7')">7</button>
+      <button class="btn" onclick="appendValue('8')">8</button>
+      <button class="btn" onclick="appendValue('9')">9</button>
+      <button class="btn operator" onclick="appendValue('-')">-</button>
 
-    <!-- About Me Section -->
-    <section id="about" class="container">
-        <h2 class="section-title">About Me</h2>
-        <p class="section-subtitle">Get to know more about my background and career goals</p>
-        <div class="about-card">
-            <p>
-                I am an enthusiastic and dedicated Computer Application student with a strong interest in Web Development and Python Programming. I have knowledge of HTML, CSS, JavaScript, Python, C language, and MySQL. I enjoy designing user-friendly websites, exploring new technologies, and improving my programming skills. I believe in continuous learning and always try to improve myself through practical projects. My career goal is to become a skilled Web Developer and Python Developer and build a successful career in the IT industry.
-            </p>
-        </div>
-    </section>
+      <button class="btn" onclick="appendValue('4')">4</button>
+      <button class="btn" onclick="appendValue('5')">5</button>
+      <button class="btn" onclick="appendValue('6')">6</button>
+      <button class="btn operator" onclick="appendValue('+')">+</button>
 
-    <!-- Skills Section -->
-    <section id="skills" class="container">
-        <h2 class="section-title">Technical Skills</h2>
-        <p class="section-subtitle">Technologies, languages, and tools I work with</p>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <h3><i class="fas fa-code"></i> Languages</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">HTML</span>
-                    <span class="skill-tag">CSS</span>
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">C Programming</span>
-                </div>
-            </div>
+      <button class="btn" onclick="appendValue('1')">1</button>
+      <button class="btn" onclick="appendValue('2')">2</button>
+      <button class="btn" onclick="appendValue('3')">3</button>
+      <button class="btn equal" onclick="calculate()">=</button>
 
-            <div class="skill-category">
-                <h3><i class="fas fa-database"></i> Database</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">MySQL</span>
-                </div>
-            </div>
+      <button class="btn zero" onclick="appendValue('0')">0</button>
+      <button class="btn" onclick="appendValue('.')">.</button>
+    </div>
+  </div>
 
-            <div class="skill-category">
-                <h3><i class="fas fa-tools"></i> Tools & Software</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Visual Studio Code</span>
-                    <span class="skill-tag">GitHub</span>
-                    <span class="skill-tag">Canva</span>
-                    <span class="skill-tag">MS Word</span>
-                    <span class="skill-tag">MS Excel</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="container">
-        <h2 class="section-title">My Projects</h2>
-        <p class="section-subtitle">Practical applications and websites I have built</p>
-        <div class="projects-grid">
-            <div class="project-card">
-                <div class="project-content">
-                    <div class="project-icon"><i class="fas fa-laptop-code"></i></div>
-                    <h3>Personal Portfolio Website</h3>
-                    <p>A responsive and modern personal portfolio website showcasing my skills, education, internships, and web development projects.</p>
-                    <div class="project-tech">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-content">
-                    <div class="project-icon"><i class="fas fa-ice-cream"></i></div>
-                    <h3>Ice Cream Shop Website</h3>
-                    <p>An attractive, user-friendly website designed for an ice cream parlor featuring menu items, flavors, and responsive layout.</p>
-                    <div class="project-tech">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-content">
-                    <div class="project-icon"><i class="fas fa-hotel"></i></div>
-                    <h3>Hotel Management System Website</h3>
-                    <p>A comprehensive web interface for managing hotel bookings, room details, and customer services efficiently.</p>
-                    <div class="project-tech">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                        <span>MySQL</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education" class="container">
-        <h2 class="section-title">Education</h2>
-        <p class="section-subtitle">My academic qualifications</p>
-        <div class="timeline">
-            <div class="timeline-item">
-                <span class="timeline-date">2025 – 2027 (Pursuing)</span>
-                <h3>Master of Computer Applications (MCA)</h3>
-                <h4>IPS Academy, School of Computers, Indore</h4>
-            </div>
-
-            <div class="timeline-item">
-                <span class="timeline-date">2022 – 2025 (Completed)</span>
-                <h3>Bachelor of Computer Applications (BCA)</h3>
-                <h4>Shri Cloth Market Institute of Professional Studies, Indore</h4>
-            </div>
-
-            <div class="timeline-item">
-                <span class="timeline-date">Completed</span>
-                <h3>Higher Secondary Education (12th)</h3>
-                <h4>The Royal Academy, Depalpur (MP Board)</h4>
-            </div>
-        </div>
-    </section>
-
-    <!-- Internships Section -->
-    <section id="internships" class="container">
-        <h2 class="section-title">Internships</h2>
-        <p class="section-subtitle">Practical industry experience</p>
-        <div class="timeline">
-            <div class="timeline-item">
-                <span class="timeline-date">Recent</span>
-                <h3>Frontend Web Development Intern</h3>
-                <h4>CodeAlpha</h4>
-                <p>Developed interactive frontend web projects including a Personal Portfolio Website, a functional Calculator, and a web-based Music Player System using HTML, CSS, and JavaScript.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Me Section -->
-    <section id="contact" class="container">
-        <h2 class="section-title">Contact Me</h2>
-        <p class="section-subtitle">Feel free to reach out for opportunities or collaborations</p>
-        <div class="contact-container">
-            <div class="contact-card">
-                <i class="fas fa-phone-alt"></i>
-                <h3>Phone</h3>
-                <a href="tel:+919589375588">+91 95893 75588</a>
-            </div>
-
-            <div class="contact-card">
-                <i class="fas fa-envelope"></i>
-                <h3>Email</h3>
-                <a href="mailto:dishagujariya157@gmail.com">dishagujariya157@gmail.com</a>
-            </div>
-
-            <div class="contact-card">
-                <i class="fab fa-github"></i>
-                <h3>GitHub</h3>
-                <a href="https://github.com/" target="_blank">github.com/dishagujariya</a>
-            </div>
-
-            <div class="contact-card">
-                <i class="fab fa-linkedin"></i>
-                <h3>LinkedIn</h3>
-                <a href="https://linkedin.com/" target="_blank">linkedin.com/in/dishagujariya</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Disha Gujariya. All Rights Reserved.</p>
-    </footer>
-
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
