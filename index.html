@@ -1,41 +1,529 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simple Calculator</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeAlpha - Music Gallery & Player</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      padding-bottom: 130px;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem 1rem 1rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    /* Filter Buttons (Task 1 Bonus) */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.5rem 1rem;
+    }
+
+    .filter-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 0.5rem 1.1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 600;
+      border-color: #38bdf8;
+    }
+
+    /* Responsive Gallery Grid (Task 1) */
+    .gallery {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #1e293b;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 2px solid transparent;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .card.playing {
+      border-color: #38bdf8;
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card-info {
+      padding: 1rem;
+    }
+
+    .card-info h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-info p {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #38bdf8;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 12px;
+    }
+
+    /* Lightbox Modal (Task 1) */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      background: #1e293b;
+      padding: 1.5rem;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+
+    .lightbox-content img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #94a3b8;
+    }
+
+    /* Bottom Music Player Bar (Task 4) */
+    .player-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #1e293b;
+      border-top: 1px solid #334155;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      z-index: 900;
+    }
+
+    .now-playing {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      min-width: 200px;
+    }
+
+    .now-playing img {
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .controls-center {
+      flex: 1;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .buttons {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .buttons button {
+      background: none;
+      border: none;
+      color: #f8fafc;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .buttons button:hover {
+      color: #38bdf8;
+    }
+
+    #play-btn {
+      background: #38bdf8;
+      color: #0f172a;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-weight: bold;
+    }
+
+    .progress-container {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    input[type="range"] {
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    #progress {
+      flex: 1;
+    }
+
+    .volume-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 680px) {
+      .player-bar {
+        flex-direction: column;
+        padding: 0.7rem;
+      }
+      body {
+        padding-bottom: 185px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <div class="calculator">
-    <input type="text" id="display" readonly placeholder="0">
-    <div class="buttons">
-      <button class="btn operator" onclick="clearDisplay()">C</button>
-      <button class="btn operator" onclick="deleteLast()">DEL</button>
-      <button class="btn operator" onclick="appendValue('/')">/</button>
-      <button class="btn operator" onclick="appendValue('*')">*</button>
+  <header>
+    <h1>Music Gallery</h1>
+    <p>Click any album card to play or preview in lightbox</p>
+  </header>
 
-      <button class="btn" onclick="appendValue('7')">7</button>
-      <button class="btn" onclick="appendValue('8')">8</button>
-      <button class="btn" onclick="appendValue('9')">9</button>
-      <button class="btn operator" onclick="appendValue('-')">-</button>
+  <!-- Category Filters -->
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="Chill">Chill</button>
+    <button class="filter-btn" data-filter="Electronic">Electronic</button>
+    <button class="filter-btn" data-filter="Acoustic">Acoustic</button>
+  </div>
 
-      <button class="btn" onclick="appendValue('4')">4</button>
-      <button class="btn" onclick="appendValue('5')">5</button>
-      <button class="btn" onclick="appendValue('6')">6</button>
-      <button class="btn operator" onclick="appendValue('+')">+</button>
+  <!-- Music Gallery Grid -->
+  <main class="gallery" id="gallery"></main>
 
-      <button class="btn" onclick="appendValue('1')">1</button>
-      <button class="btn" onclick="appendValue('2')">2</button>
-      <button class="btn" onclick="appendValue('3')">3</button>
-      <button class="btn equal" onclick="calculate()">=</button>
-
-      <button class="btn zero" onclick="appendValue('0')">0</button>
-      <button class="btn" onclick="appendValue('.')">.</button>
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <span class="close-btn" id="close-lightbox">&times;</span>
+      <img id="lb-img" src="" alt="Cover" />
+      <h2 id="lb-title">Song Title</h2>
+      <p id="lb-artist" style="color:#94a3b8; margin: 0.3rem 0 1rem;">Artist</p>
+      <button class="filter-btn active" id="lb-play-btn">Play Track</button>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <!-- Music Player Bar -->
+  <footer class="player-bar">
+    <div class="now-playing">
+      <img id="player-cover" src="" alt="Cover" />
+      <div>
+        <h4 id="player-title">Select a song</h4>
+        <small id="player-artist" style="color:#94a3b8;">Artist</small>
+      </div>
+    </div>
+
+    <div class="controls-center">
+      <div class="buttons">
+        <button id="prev-btn" title="Previous">&#9664;&#9664;</button>
+        <button id="play-btn" title="Play/Pause">&#9654;</button>
+        <button id="next-btn" title="Next">&#9654;&#9654;</button>
+      </div>
+      <div class="progress-container">
+        <span id="current-time">0:00</span>
+        <input type="range" id="progress" value="0" min="0" max="100" />
+        <span id="duration">0:00</span>
+      </div>
+    </div>
+
+    <div class="volume-box">
+      <span>&#128266;</span>
+      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8" />
+    </div>
+  </footer>
+
+  <audio id="audio"></audio>
+
+  <script>
+    // Playlist Data (Using free sample audio & images)
+    const songs = [
+      {
+        title: "Midnight Breeze",
+        artist: "SoundHelix",
+        category: "Chill",
+        cover: "https://picsum.photos/id/1015/400/300",
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+      },
+      {
+        title: "Neon Pulse",
+        artist: "SynthWave Lab",
+        category: "Electronic",
+        cover: "https://picsum.photos/id/1018/400/300",
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+      },
+      {
+        title: "Morning Strings",
+        artist: "Acoustic Duo",
+        category: "Acoustic",
+        cover: "https://picsum.photos/id/1025/400/300",
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+      },
+      {
+        title: "Ocean Horizon",
+        artist: "Lofi Beats",
+        category: "Chill",
+        cover: "https://picsum.photos/id/1036/400/300",
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+      },
+      {
+        title: "Cyber Drive",
+        artist: "Bassline",
+        category: "Electronic",
+        cover: "https://picsum.photos/id/1043/400/300",
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3"
+      },
+      {
+        title: "Campfire Tales",
+        artist: "Woodland Folk",
+        category: "Acoustic",
+        cover: "https://picsum.photos/id/1050/400/300",
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3"
+      }
+    ];
+
+    let currentIndex = 0;
+    let isPlaying = false;
+
+    const gallery = document.getElementById("gallery");
+    const audio = document.getElementById("audio");
+    const playBtn = document.getElementById("play-btn");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const progress = document.getElementById("progress");
+    const volume = document.getElementById("volume");
+    const currentTimeEl = document.getElementById("current-time");
+    const durationEl = document.getElementById("duration");
+
+    const playerCover = document.getElementById("player-cover");
+    const playerTitle = document.getElementById("player-title");
+    const playerArtist = document.getElementById("player-artist");
+
+    // Render Gallery Cards
+    function renderGallery(filter = "all") {
+      gallery.innerHTML = "";
+      songs.forEach((song, index) => {
+        if (filter !== "all" && song.category !== filter) return;
+
+        const card = document.createElement("div");
+        card.className = `card ${index === currentIndex ? "playing" : ""}`;
+        card.innerHTML = `
+          <span class="badge">${song.category}</span>
+          <img src="${song.cover}" alt="${song.title}" />
+          <div class="card-info">
+            <h3>${song.title}</h3>
+            <p>${song.artist}</p>
+          </div>
+        `;
+
+        // Click card to load & open lightbox or play
+        card.addEventListener("click", () => {
+          loadSong(index);
+          playSong();
+          openLightbox(index);
+        });
+
+        gallery.appendChild(card);
+      });
+    }
+
+    // Load Song
+    function loadSong(index) {
+      currentIndex = index;
+      const song = songs[index];
+      audio.src = song.src;
+      playerCover.src = song.cover;
+      playerTitle.textContent = song.title;
+      playerArtist.textContent = song.artist;
+      renderGallery(document.querySelector(".filter-btn.active").dataset.filter);
+    }
+
+    function playSong() {
+      isPlaying = true;
+      audio.play();
+      playBtn.innerHTML = "&#10074;&#10074;";
+    }
+
+    function pauseSong() {
+      isPlaying = false;
+      audio.pause();
+      playBtn.innerHTML = "&#9654;";
+    }
+
+    playBtn.addEventListener("click", () => (isPlaying ? pauseSong() : playSong()));
+
+    prevBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + songs.length) % songs.length;
+      loadSong(currentIndex);
+      playSong();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % songs.length;
+      loadSong(currentIndex);
+      playSong();
+    });
+
+    // Autoplay next song when current ends (Task 4 Bonus)
+    audio.addEventListener("ended", () => nextBtn.click());
+
+    // Progress Bar & Time Formatting
+    audio.addEventListener("timeupdate", () => {
+      if (audio.duration) {
+        progress.value = (audio.currentTime / audio.duration) * 100;
+        currentTimeEl.textContent = formatTime(audio.currentTime);
+        durationEl.textContent = formatTime(audio.duration);
+      }
+    });
+
+    progress.addEventListener("input", () => {
+      if (audio.duration) {
+        audio.currentTime = (progress.value / 100) * audio.duration;
+      }
+    });
+
+    volume.addEventListener("input", () => {
+      audio.volume = volume.value;
+    });
+
+    function formatTime(sec) {
+      const minutes = Math.floor(sec / 60);
+      const seconds = Math.floor(sec % 60);
+      return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+    }
+
+    // Filter Buttons
+    document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelector(".filter-btn.active").classList.remove("active");
+        btn.classList.add("active");
+        renderGallery(btn.dataset.filter);
+      });
+    });
+
+    // Lightbox Logic
+    const lightbox = document.getElementById("lightbox");
+    function openLightbox(index) {
+      const song = songs[index];
+      document.getElementById("lb-img").src = song.cover;
+      document.getElementById("lb-title").textContent = song.title;
+      document.getElementById("lb-artist").textContent = song.artist;
+      lightbox.classList.add("open");
+    }
+
+    document.getElementById("close-lightbox").addEventListener("click", () => {
+      lightbox.classList.remove("open");
+    });
+
+    document.getElementById("lb-play-btn").addEventListener("click", () => {
+      playSong();
+      lightbox.classList.remove("open");
+    });
+
+    // Initialize
+    loadSong(0);
+    renderGallery();
+  </script>
 </body>
 </html>
